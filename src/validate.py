@@ -1,5 +1,6 @@
 import pandas as pd
 import ipaddress as ipa
+import validators as vali
     
 def latitude_invalid(df):
     return ~ df['latitude'].between(-90,90)
@@ -15,3 +16,8 @@ def ip_invalid(df):
         except ValueError:
             return True
     return df['ip_address'].str.strip().apply(ip_check)
+
+def deviceid_invalid(df):
+    def deviceid_check(val):
+        return not (bool(vali.mac_address(val)) or bool(vali.uuid(val)))
+    return df['device_id'].str.strip().apply(deviceid_check)
