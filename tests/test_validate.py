@@ -23,3 +23,11 @@ def test_date():
     df = pd.DataFrame({'time_gmt7': ['2020-09-02 18:43', '2020-02-29 10:00', '2020-13-01 10:00', '2020-09-31 10:00', '2020-09-02 25:00', '09/02/2020 18:43', None]})
     assert date_invalid(df).tolist() == [False, False, True, True, True, True, True]
 
+def test_run_all_invalid():
+    df = pd.DataFrame({'latitude': [10.77, -92.25], 'longitude': [106.69, 106.69], 'ip_address': ['118.69.35.205', '118.69.35.205'], 'device_id': ['F4:5C:89:A3:03:A7', 'F4:5C:89:A3:03:A7'], 'time_gmt7': ['2020-09-02 18:43', '2020-09-02 18:43']})
+    result = run_all_invalid(df)
+    assert result['invalid_latitude'].tolist() == [False, True]
+    assert result['invalid_longitude'].tolist() == [False, False]
+    assert result['invalid_ip'].tolist() == [False, False]
+    assert result['invalid_deviceid'].tolist() == [False, False]
+    assert result['invalid_date'].tolist() == [False, False]
