@@ -19,6 +19,7 @@ def ip_invalid(df):
 
 def deviceid_invalid(df):
     def deviceid_check(val):
+        val = str(val)
         return not (bool(vali.mac_address(val)) or bool(vali.uuid(val)))
     return df['device_id'].str.strip().apply(deviceid_check)
 
