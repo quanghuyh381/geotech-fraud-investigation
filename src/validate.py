@@ -21,3 +21,7 @@ def deviceid_invalid(df):
     def deviceid_check(val):
         return not (bool(vali.mac_address(val)) or bool(vali.uuid(val)))
     return df['device_id'].str.strip().apply(deviceid_check)
+
+def date_invalid(df):
+    return pd.to_datetime(df['time_gmt7'], errors='coerce').isna()
+
