@@ -25,3 +25,11 @@ def deviceid_invalid(df):
 def date_invalid(df):
     return pd.to_datetime(df['time_gmt7'], errors='coerce').isna()
 
+def run_all_invalid(df):
+    df = df.copy()
+    df['invalid_latitude'] = latitude_invalid(df)
+    df['invalid_longitude'] = longitude_invalid(df)
+    df['invalid_ip'] = ip_invalid(df)
+    df['invalid_deviceid'] = deviceid_invalid(df)
+    df['invalid_date'] = date_invalid(df)
+    return df
