@@ -17,7 +17,7 @@ def main():
     df.to_csv('output/validation.csv',index=False)
 
     shared = shared_devices()
-    print('Output for devices used by more than one customer along with customer names:\n',shared_devices())
+    print('Output for devices used by more than one customer along with customer names:\n',shared)
     shared.to_csv('output/sql_output.csv',index=False)
 
     df = calculate_speed(df)
