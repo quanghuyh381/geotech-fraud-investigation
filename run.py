@@ -18,3 +18,6 @@ def shared_devices(sql_path='src/shared_devices.sql'):
     query = open(sql_path).read()
     return duckdb.sql(query).df()
 print('Output for devices used by more than one customer along with customer names:\n',shared_devices())
+
+df = calculate_speed(df)
+print('Distance, time difference, and speed:\n',df[['txn_id', 'customer','time_gmt7','coordinates','distance','hours','speed_kmh']])
