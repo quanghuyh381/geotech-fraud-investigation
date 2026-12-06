@@ -2,6 +2,7 @@ import pandas as pd
 from src.validate import *
 from src.geo import *
 from src.shared_devices import shared_devices
+from src.signal import impossible_travel
 
 def main():
     df = pd.read_csv('data/transactions.csv')
@@ -22,8 +23,8 @@ def main():
 
     df = calculate_speed(df)
     print('Distance, time difference, and speed:\n',df[['txn_id', 'customer','time_gmt7','coordinates','distance','hours','speed_kmh']])
-    df = df[['txn_id', 'customer','time_gmt7','coordinates','distance','hours','speed_kmh']]
-    df.to_csv('output/calculations.csv',index=False)
+    df2 = df[['txn_id', 'customer','time_gmt7','coordinates','distance','hours','speed_kmh']]
+    df2.to_csv('output/calculations.csv',index=False)
 
 if __name__ == '__main__':
     main()
