@@ -26,5 +26,10 @@ def main():
     df2 = df[['txn_id', 'customer','time_gmt7','coordinates','distance','hours','speed_kmh']]
     df2.to_csv('output/calculations.csv',index=False)
 
+    df = impossible_travel(df)
+    print('Flagged for impossible travel speed:\n',df[['txn_id', 'customer', 'time_gmt7', 'coordinates', 'distance', 'hours', 'speed_kmh', 'flagged_impossible_travel']])
+    df = df[['txn_id', 'customer', 'time_gmt7', 'coordinates', 'distance', 'hours', 'speed_kmh', 'flagged_impossible_travel']]
+    df.to_csv('output/flagged_impossible_speed.csv',index=False)
+
 if __name__ == '__main__':
     main()
