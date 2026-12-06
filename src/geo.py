@@ -22,3 +22,10 @@ def calculate_time(df):
     mask = df['valid_time_gmt7'] & df['valid_time_gmt7_lag'] & df['time_gmt7_lag1'].notna()
     df.loc[mask,'hours'] = ((df.loc[mask,'time_gmt7']) - (df.loc[mask,'time_gmt7_lag1']))/pd.Timedelta(hours=1)
     return df
+
+def calculate_speed(df):
+    df = df.copy()
+    df = calculate_time(df)
+    df = calculate_distances(df)
+    df['speed_kmh)'] = df['distance']/df['hours']
+    return df
