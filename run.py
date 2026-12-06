@@ -13,8 +13,8 @@ def main():
     print('Overview of occurred transactions:\n',df)
 
     df = run_all_invalid(df)
-    print('Validation check for data:\n',df[['txn_id', 'customer', 'latitude', 'longitude', 'ip_address', 'device_id', 'time_gmt7','invalid_latitude', 'invalid_longitude', 'invalid_ip', 'invalid_deviceid', 'invalid_date']])
     df = df[['txn_id', 'customer', 'latitude', 'longitude', 'ip_address', 'device_id', 'time_gmt7','invalid_latitude', 'invalid_longitude', 'invalid_ip', 'invalid_deviceid', 'invalid_date']]
+    print('Validation check for data:\n',df)
     df.to_csv('output/validation.csv',index=False)
 
     shared = shared_devices()
@@ -22,13 +22,13 @@ def main():
     shared.to_csv('output/sql_output.csv',index=False)
 
     df = calculate_speed(df)
-    print('Distance, time difference, and speed:\n',df[['txn_id', 'customer','time_gmt7','coordinates','distance','hours','speed_kmh']])
     df2 = df[['txn_id', 'customer','time_gmt7','coordinates','distance','hours','speed_kmh']]
+    print('Distance, time difference, and speed:\n',df2)
     df2.to_csv('output/calculations.csv',index=False)
 
     df = impossible_travel(df)
-    print('Flagged for impossible travel speed:\n',df[['txn_id', 'customer', 'time_gmt7', 'coordinates', 'distance', 'hours', 'speed_kmh', 'flagged_impossible_travel']])
     df = df[['txn_id', 'customer', 'time_gmt7', 'coordinates', 'distance', 'hours', 'speed_kmh', 'flagged_impossible_travel']]
+    print('Flagged for impossible travel speed:\n',df)
     df.to_csv('output/flagged_impossible_speed.csv',index=False)
 
 if __name__ == '__main__':
