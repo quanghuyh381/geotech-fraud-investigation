@@ -1,4 +1,18 @@
 import duckdb 
+import pandas as pd
+from src.validate import *
+from src.geo import *
+
+df = pd.read_csv('transactions.csv')
+pd.set_option("display.max_rows", None)
+pd.set_option("display.max_columns", None)
+pd.set_option("display.max_colwidth", None)
+pd.set_option("display.width", 1000)
+print('Overview of occured transactions:\n',df)
+
+df = run_all_invalid(df)
+df = run_all_invalid(df)
+print('Validation check for data:\n',df[['txn_id', 'customer', 'latitude', 'longitude', 'ip_address', 'device_id', 'time_gmt7','invalid_latitude', 'invalid_longitude', 'invalid_ip', 'invalid_deviceid', 'invalid_date']])
 
 def shared_devices(sql_path='src/shared_devices.sql'):
     query = open(sql_path).read()
