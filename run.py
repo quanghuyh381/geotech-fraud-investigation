@@ -3,7 +3,7 @@ import pandas as pd
 from src.validate import *
 from src.geo import *
 
-df = pd.read_csv('transactions.csv')
+df = pd.read_csv('data/transactions.csv')
 pd.set_option("display.max_rows", None)
 pd.set_option("display.max_columns", None)
 pd.set_option("display.max_colwidth", None)
@@ -17,5 +17,4 @@ print('Validation check for data:\n',df[['txn_id', 'customer', 'latitude', 'long
 def shared_devices(sql_path='src/shared_devices.sql'):
     query = open(sql_path).read()
     return duckdb.sql(query).df()
-
-print(shared_devices())
+print('Output for devices used by more than one customer along with customer names:\n',shared_devices())
