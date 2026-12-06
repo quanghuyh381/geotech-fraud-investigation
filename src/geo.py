@@ -27,5 +27,5 @@ def calculate_speed(df):
     df = df.copy()
     df = calculate_time(df)
     df = calculate_distances(df)
-    df['speed_kmh)'] = df['distance']/df['hours']
+    df['speed_kmh'] = df['distance']/df['hours']
     return df
