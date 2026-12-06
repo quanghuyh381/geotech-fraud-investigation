@@ -11,7 +11,6 @@ pd.set_option("display.width", 1000)
 print('Overview of occured transactions:\n',df)
 
 df = run_all_invalid(df)
-df = run_all_invalid(df)
 print('Validation check for data:\n',df[['txn_id', 'customer', 'latitude', 'longitude', 'ip_address', 'device_id', 'time_gmt7','invalid_latitude', 'invalid_longitude', 'invalid_ip', 'invalid_deviceid', 'invalid_date']])
 df = df[['txn_id', 'customer', 'latitude', 'longitude', 'ip_address', 'device_id', 'time_gmt7','invalid_latitude', 'invalid_longitude', 'invalid_ip', 'invalid_deviceid', 'invalid_date']]
 df.to_csv('output/validation.csv',index=False)
