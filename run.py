@@ -1,7 +1,7 @@
-import duckdb 
 import pandas as pd
 from src.validate import *
 from src.geo import *
+from src.shared_devices import shared_devices
 
 df = pd.read_csv('data/transactions.csv')
 pd.set_option("display.max_rows", None)
@@ -14,10 +14,6 @@ df = run_all_invalid(df)
 print('Validation check for data:\n',df[['txn_id', 'customer', 'latitude', 'longitude', 'ip_address', 'device_id', 'time_gmt7','invalid_latitude', 'invalid_longitude', 'invalid_ip', 'invalid_deviceid', 'invalid_date']])
 df = df[['txn_id', 'customer', 'latitude', 'longitude', 'ip_address', 'device_id', 'time_gmt7','invalid_latitude', 'invalid_longitude', 'invalid_ip', 'invalid_deviceid', 'invalid_date']]
 df.to_csv('output/validation.csv',index=False)
-
-def shared_devices(sql_path='src/shared_devices.sql'):
-    query = open(sql_path).read()
-    return duckdb.sql(query).df()
 
 shared = shared_devices()
 print('Output for devices used by more than one customer along with customer names:\n',shared_devices())
