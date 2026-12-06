@@ -1,0 +1,5 @@
+duckdb==2.0.1
+haversine==2.9.0
+pandas==3.0.3
+pytest==9.2.0
+validators==0.36.0
